@@ -77,7 +77,21 @@ One-tile tables: 1614, 1615, 1616, 1619.
 | throne | 1647, 1654 | 1649, 1655 | 1646, 1656 | 1648, 1657 |
 | brass throne | 9445 | none | 9446 | none |
 
-## 4. Gravel (carpet brush)
+## 4. Wooden bridge
+
+"Outside" is the first tile that is not a plank, on that side. The railing blocks its own tile, so it also closes the side of the bridge.
+
+| Piece | North side | South side | West side | East side |
+|---|---|---|---|---|
+| wooden railing, on the tile outside | 1516 | 1517 | 1518 | 1519 |
+
+| Bridge | Planks | North edge | South edge | West edge | East edge | Corners NW, NE, SW, SE |
+|---|---|---|---|---|---|---|
+| path runs north to south | 18764, 18765 | 18904 | 18908 | 18910 | 18914 | 18911, 18913, 18917, 18915 |
+
+For a path that runs west to east, the planks are 18767 and 18768. The edge pieces also go on the tiles outside.
+
+## 5. Gravel (carpet brush)
 
 The name of the piece says on which side the patch continues.
 
@@ -87,7 +101,7 @@ The name of the piece says on which side the patch continues.
 | `gravel` | dark, reddish | 6476 to 6488 | dirt and mud |
 | `sand gravel` | sand | 8033 to 8045 | sand |
 
-## 5. Two common borders
+## 6. Two common borders
 
 | Piece | Grass (set 2) | Dirt (set 13) |
 |---|---:|---:|

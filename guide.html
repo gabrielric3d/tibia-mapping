@@ -171,6 +171,10 @@ from the tile's position: <code>x mod patternX</code>, <code>y mod patternY</cod
 <li>The black at the end of the map never shows: continue the floor 8 tiles to each side and 6 up and down.</li>
 </ul>
 
+<h3>Bridge railings stand outside the planks</h3>
+<p>The railing goes on the tile next to the planks, never on them, and each side has its own piece. The planks run across the path, and the deck has a wooden edge all around. The ids are in the <a href="ids.md">id table</a>.</p>
+<figure><img loading="lazy" src="examples/14-bridge-railing.png" width="1712" height="844" alt="A bridge with the railing on the planks, and the same bridge with the railing on the tiles outside"></figure>
+
 <h2 id="check">7. Before you call it done</h2>
 <ul>
 <li>No run of 3 identical border pieces, and no edge without a border.</li>
@@ -178,6 +182,7 @@ from the tile's position: <code>x mod patternX</code>, <code>y mod patternY</cod
 <li>From far away, you can point at each group.</li>
 <li>Every multi-part object is whole, and nothing is hidden behind a wall or a treetop.</li>
 <li>Every chair faces its table.</li>
+<li>Every bridge railing is on the tile outside the planks.</li>
 <li>With the game light on, you can see where you walk.</li>
 <li>The scenery alone tells you what place this is.</li>
 </ul>

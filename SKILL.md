@@ -113,6 +113,9 @@ For a new map, read all the files in `rules/` before you start, except `patterns
 - [ ] No object is hidden behind a wall, a rock or a treetop.
 - [ ] Every free floor tile still has a way out, and doors, stairs and bridges are clear.
 
+**Bridges**
+- [ ] The railing is on the tile outside the planks, with the piece for that side, and the planks run across the path.
+
 **Overall**
 - [ ] Nothing floats on the upper floors, and the black at the end of the map does not show.
 - [ ] With the game light on, you can see where you walk.

@@ -66,6 +66,13 @@ Rock does not meet the floor in a dry line:
 - A bridge crosses the river at a right angle, on a straight stretch, and lands on firm ground on both sides, where the path meets its ends.
 - The planks also cover the bank tile, with no bank border on top of them.
 - 3 tiles wide or more where many people walk.
+- **The railing never stands on the planks.** It goes on the tile just outside, and each side has its own piece: west, east, north and south.
+  The piece is drawn shifted inside its tile, so on the wrong tile it lands in the middle of the path. It runs along the whole bridge.
+- **The planks run across the walking direction**, and they are a floor made for bridges. Drawbridge tiles (1284, 5768 to 5770) are not a deck.
+- The deck has its own wooden edge all around, on the tiles outside, under the railing. Without it the bridge looks like a rug on the water.
+- When the bridge is built from original tiles, copy a bridge of the original map piece by piece. The ids are in [ids.md](../ids.md).
+
+![The railing on the planks, and then on the tile outside](../examples/14-bridge-railing.png)
 
 ## 7. Chasms and the floor below
 
