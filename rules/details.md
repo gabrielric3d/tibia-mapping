@@ -48,6 +48,9 @@ group first, and only then choose where it goes.
 **Tufts and pebbles follow the group:** about 60% of the tiles touching it, 35% at 2 tiles, and only 3% on open grass. Discreet tufts are the most
 common, and dark bushes are rare.
 
+**Low plants can grow in fields.** Trees and stones never stand beside an equal, but reeds, herbs and tufts can. In a swamp city that we measured,
+41% of the plants have the same plant on a neighboring tile, and 11% stand in fields of 6 tiles or more. Keep a field to one kind of ground.
+
 **Exception:** what people planted or built can have rows (crops, fences, gravestones, columns). Break the row here and there with a fallen
 or missing piece.
 
@@ -64,6 +67,7 @@ or missing piece.
   near a wall, broken furniture or rubble.
 - Webs and fungus go in inside corners, between the wall and the floor.
 - After you spread things, run a filter: the same piece never touches itself, not even diagonally, and there are never 3 loose items in a line.
+  Leave out the fields of low plants from section 2.
 
 Patches first, items after.
 

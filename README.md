@@ -17,6 +17,8 @@ with an AI. You are free to use them in your maps.
 | [rules/walls.md](rules/walls.md) | room shapes, doors, decoration, ruins, roofs, the purpose of each room |
 | [rules/details.md](rules/details.md) | nature in groups, dirt, multi-part objects, light |
 | [rules/mountains-and-water.md](rules/mountains-and-water.md) | mountains, caves, rivers, lava, waterfalls, bridges, chasms |
+| [rules/cities.md](rules/cities.md) | streets, blocks, railings, lamps and benches |
+| [rules/checking.md](rules/checking.md) | how to test a rule and compare a map with a reference |
 | [ids.md](ids.md) | Tibia 10.98 ids that people often get wrong |
 
 ## Use it with Claude Code

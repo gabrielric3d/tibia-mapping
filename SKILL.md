@@ -23,7 +23,7 @@ Answer in the person's own language.
 4. **Build in this order:** floor shape, mountains and water, walls and roof, borders, floor patches, large objects, groups, small bits,
    light. Detail on top of a bad shape is wasted work.
 5. **Make a sample of about 40x40 first** and show it. Taste is easier to settle there than on the whole map.
-6. **Check** with the list at the end: look at the whole map, then up close at game size.
+6. **Check** with the list at the end: look at the whole map beside the reference, then up close at game size (`rules/checking.md`).
 
 ## The rules on one page
 
@@ -72,6 +72,14 @@ Answer in the person's own language.
 - Water, lava and chasms have uneven banks. Falling water has the color of the water below.
 - The black at the end of the map never shows on screen.
 
+### Cities (`rules/cities.md`)
+
+- Streets are straight, about 3 tiles wide, and close around blocks of different sizes.
+- Count the pieces of a railing before you place it. One per side: always outside. One per direction: outside on north and west, on the street
+  on south and east.
+
+![Railing on the wrong and right tiles](examples/15-street-railing.png)
+
 ## Which file to open
 
 | The request is about | Read |
@@ -82,6 +90,8 @@ Answer in the person's own language.
 | house, castle, room, door, ruin, roof, furniture per room | `rules/walls.md` |
 | trees, stones, dirt, objects, light | `rules/details.md` |
 | mountain, cave, river, lake, lava, waterfall, bridge, chasm | `rules/mountains-and-water.md` |
+| city, street, plaza, railing along a street, lamp, bench | `rules/cities.md` |
+| reviewing a map, writing a script or a check, comparing with a reference | `rules/checking.md` |
 | which id to use for a wall object or a multi-part object | `ids.md` |
 
 For a new map, read all the files in `rules/` before you start, except `patterns.md`, which only matters to people who can edit the client.
@@ -107,14 +117,18 @@ For a new map, read all the files in `rules/` before you start, except `patterns
 
 **Detail**
 - [ ] From far away, you can point at each group.
-- [ ] The same piece never touches itself, and there are no 3 loose objects in a line.
+- [ ] The same piece never touches itself, except low plants in a field, and there are no 3 loose objects in a line.
 - [ ] Every multi-part object is whole.
 - [ ] Every chair and throne faces its table, and no two thrones stand side by side.
 - [ ] No object is hidden behind a wall, a rock or a treetop.
 - [ ] Every free floor tile still has a way out, and doors, stairs and bridges are clear.
 
 **Bridges**
-- [ ] The railing is on the tile outside the planks, with the piece for that side, and the planks run across the path.
+- [ ] A railing with one piece per side is on the tile outside the planks, with the piece for that side, and the planks run across the path.
+
+**Cities**
+- [ ] Streets keep an even width, and the blocks differ in size.
+- [ ] The street railing is one whole line, on the right tile for its kind.
 
 **Overall**
 - [ ] Nothing floats on the upper floors, and the black at the end of the map does not show.
