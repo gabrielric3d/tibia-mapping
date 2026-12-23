@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tibia mapping: a visual guide</title>
+<style>
+:root{--bg:#17191d;--panel:#1f2227;--line:#343941;--tx:#e6e8eb;--dim:#a9afb8;--ac:#8fce63;--bad:#ef6f63;--code:#262a31}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:var(--ac)}
+nav{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav div{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;gap:4px}
+nav a{display:inline-block;padding:13px 12px;color:var(--dim);text-decoration:none;font-size:15px}
+nav a:hover,nav a:focus-visible{color:var(--tx)}
+main{max-width:1120px;margin:0 auto;padding:44px 20px 80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:0 0 12px}
+h2{font-size:29px;line-height:1.25;margin:72px 0 10px;padding-top:28px;border-top:1px solid var(--line)}
+h3{font-size:20px;margin:34px 0 8px}
+p,ul,ol,table{max-width:76ch}
+.lead{font-size:19px;color:var(--dim);margin:0 0 28px}
+li{margin:5px 0}
+figure{margin:22px 0}
+figure img{display:block;width:100%;height:auto;border-radius:6px;background:#1c1e22}
+figcaption{color:var(--dim);font-size:15px;margin-top:8px;max-width:76ch}
+code{background:var(--code);padding:1px 6px;border-radius:4px;font:14px/1.5 Consolas,Menlo,monospace}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:16px}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600}
+.wrap{overflow-x:auto}
+.warn{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:14px 18px;margin:20px 0;max-width:80ch}
+.warn p{margin:0 0 6px}.warn ul{margin:0;padding-left:20px}
+/* pattern demo */
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;margin:22px 0}
+.demo .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.demo button{font:inherit;font-size:16px;color:var(--tx);background:var(--code);border:1px solid var(--line);border-radius:6px;padding:8px 16px;min-height:42px;cursor:pointer}
+.demo button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#14210c;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(16,1fr);gap:2px}
+.tiles div{text-align:center;font-size:14px;padding:7px 0;border-radius:3px;color:#10130d;font-weight:600}
+.tiles .x{color:var(--dim);font-weight:400;font-size:12px;padding:2px 0}
+#say{margin:12px 0 0;color:var(--dim)}
+@media(max-width:640px){body{font-size:16px}.tiles{grid-template-columns:repeat(8,1fr)}.tiles .far{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div>
+<a href="#borders">Borders</a><a href="#patterns">Patterns</a><a href="#floors">Floors</a><a href="#walls">Walls</a><a href="#details">Detail</a><a href="#water">Mountains and water</a><a href="#check">Checklist</a>
+</div></nav>
+<main>
+<h1>Tibia mapping: a visual guide</h1>
+<p class="lead">How to make a map feel handmade instead of square, empty or automatic. It works for any map and any server. The full rules are in the
+<a href="rules/">rules</a> folder.</p>
+
+<figure><img src="examples/09-shape-and-pattern.png" width="1200" height="904" alt="The same grass patch four times: square or uneven shape, with original or patterned borders">
+<figcaption>All four pictures use the same item ids. A better shape helps, better border sprites help, and together they help most.</figcaption></figure>
+
+<h2 id="borders">1. Borders</h2>
+<p>A border set has 12 pieces. One floor owns the border. The piece sits on the neighbor's tile, and its name tells you on which side the owner is.</p>
+<figure><img loading="lazy" src="examples/01-border-piece-names.png" width="1200" height="652" alt="Names of the 12 border pieces around a grass patch and around a dirt patch">
+<figcaption>Straights are <code>n e s w</code>, corners start with <code>c</code>, and diagonals start with <code>d</code>. Here, grass is the owner.</figcaption></figure>
+
+<h3>Never 3 identical pieces in a row</h3>
+<p>This is the rule that changes a map the most. It applies to straight lines and to staircases, on floors and on mountains.</p>
+<figure><img loading="lazy" src="examples/02-uneven-outline.png" width="1864" height="596" alt="Two wrong outlines with repeated pieces marked in red, and one uneven outline"></figure>
+<ul>
+<li>Fix a straight line by changing the <strong>shape of the floor</strong>: cut a notch or push out a tongue 2 tiles wide.</li>
+<li>Fix a staircase by adding or removing 1 tile in the middle of it.</li>
+<li>Do not swap a straight for a corner. The corner does not cover that side, and the edge stays open.</li>
+<li>Vary the steps. The same step over and over becomes a saw blade.</li>
+</ul>
+
+<h3>Let both floors own part of the edge</h3>
+<p>An outline with a single owner looks like a cutout. Give 20 to 40% of it to the other floor, in stretches of 3 to 8 tiles.</p>
+<figure><img loading="lazy" src="examples/03-mixing-two-borders.png" width="1168" height="546" alt="The same camp before and after mixing the grass and dirt borders">
+<figcaption>Look at the dirt above the wall. After the change, part of its edge is the dirt's own rounded border.</figcaption></figure>
+
+<h2 id="patterns">2. Patterns: why the original borders look square</h2>
+<p>Each item has a <strong>pattern X</strong> and a <strong>pattern Y</strong>: how many different drawings it has across and down. The client picks the drawing
+from the tile's position: <code>x mod patternX</code>, <code>y mod patternY</code>.</p>
+
+<div class="demo">
+<div class="ctl" role="group" aria-label="Pattern X"><span>Pattern X</span>
+<button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="4" aria-pressed="true">4</button><button type="button" data-n="8">8</button></div>
+<div class="tiles" id="tiles"></div>
+<p id="say" aria-live="polite"></p>
+</div>
+
+<p>In the original 10.98 client, <strong>83% of the border pieces have a single drawing</strong>, and the grass and dirt edges are almost flat. So the same edge repeats on every tile.</p>
+<figure><img loading="lazy" src="examples/10-drawings-per-piece.png" width="1836" height="496" alt="Table of drawings per border piece: 1 or 2 in the original art, 8 in the redrawn art">
+<figcaption>Left: grass borders from the original 10.98 client. Right: the same items, redrawn with 8 drawings across.</figcaption></figure>
+
+<h3>How many drawings you need</h3>
+<figure><img loading="lazy" src="examples/11-pattern-1-2-4-8.png" width="1568" height="800" alt="The same straight grass edge with pattern X of 1, 2, 4 and 8">
+<figcaption>The yellow marks show where the drawing starts again. Two barely help, four is a good start, and eight hides the repeat.</figcaption></figure>
+<div class="wrap"><table>
+<tr><th>Piece</th><th>What matters</th><th>Good start</th><th>Best</th></tr>
+<tr><td><code>n</code> and <code>s</code></td><td>pattern X, because they repeat sideways</td><td>4x1</td><td>8x8</td></tr>
+<tr><td><code>e</code> and <code>w</code></td><td>pattern Y, because they repeat up and down</td><td>1x4</td><td>8x8</td></tr>
+<tr><td>diagonals and corners</td><td>both</td><td>2x2</td><td>8x8</td></tr>
+<tr><td>ground: grass, dirt, stone</td><td>both</td><td>4x4</td><td>8x8</td></tr>
+</table></div>
+<p><strong>The map file does not change.</strong> The ids stay the same, so old maps improve too, and RME shows the new art while you map.</p>
+
+<h3>The seams must match</h3>
+<p>Drawing 1 sits next to drawing 2, and the last one sits next to the first. The edge must leave one tile and enter the next at the same height.</p>
+<figure><img loading="lazy" src="examples/12-seams.png" width="1392" height="896" alt="Four drawings whose edges do not meet, and four drawings that connect"></figure>
+<ul>
+<li>Draw the whole strip as one image (4 tiles = 128x32 pixels), make its right end meet its left end, and only then cut it.</li>
+<li>Let the edge move 8 to 16 pixels, with tongues, bays and loose blades. Four flat drawings change nothing.</li>
+<li>Corners and diagonals follow the same heights as the straights beside them.</li>
+<li>Keep the same palette and shadow in every drawing. A brighter one shows up as a dot that repeats.</li>
+</ul>
+
+<h3>Putting them in the client</h3>
+<ol>
+<li>Back up <code>Tibia.dat</code> and <code>Tibia.spr</code>.</li>
+<li>Open them in Object Builder and select the border item.</li>
+<li>Raise <strong>Pattern X</strong> and <strong>Pattern Y</strong>. New empty slots appear.</li>
+<li>Fill the slots across first, then down. Repeat for all 12 pieces, and compile.</li>
+<li>Test a long straight edge, a staircase and a small island, in RME and in the game.</li>
+<li>Send the new files to your players.</li>
+</ol>
+<div class="warn"><p><strong>Do not change the pattern of these items:</strong></p>
+<ul><li>stackable items: the pattern shows the amount;</li><li>splashes and fluid containers: it shows the liquid color;</li><li>items that hang on walls: it shows the side of the wall.</li></ul></div>
+
+<h3>If you cannot change the sprites</h3>
+<p>The shape of the floor has to do all the work. Use more tongues and notches, mix the two owners, and put a tuft, a pebble or gravel over the seams.</p>
+
+<h2 id="floors">3. Floors</h2>
+<ul>
+<li>One tile dominates, and the variants are rare. Use the weights of the RME brush.</li>
+<li>Do not change color inside one area. Use the same tone, a little darker. Brown and gray do not mix.</li>
+<li>Break up a large floor with patches of 5 to 12 tiles before you add any object.</li>
+</ul>
+<figure><img loading="lazy" src="examples/07-dirt-on-the-floor.png" width="1984" height="556" alt="Plain floor, loose gravel, and gravel in patches near the walls">
+<figcaption>Gravel is a patch, not a loose item. It piles up near walls and objects, and the middle stays clear.</figcaption></figure>
+
+<h2 id="walls">4. Walls</h2>
+<ul>
+<li>A room is not a box. Cut a corner, open an alcove, add a pillar. The wall changes direction every 1 to 4 tiles.</li>
+<li>Every wall decoration has two ids: one for the horizontal wall, one for the vertical wall.</li>
+<li>Decoration only shows on the top wall and on the left wall of a room.</li>
+<li>The roof covers the whole house, walls included, and its ends are closed.</li>
+</ul>
+<figure><img loading="lazy" src="examples/04-walls.png" width="1584" height="604" alt="A plain box with lamps on the wrong side, and a room with cut corners and an alcove"></figure>
+
+<h2 id="details">5. Detail</h2>
+<h3>Groups, with empty space between them</h3>
+<p>Never scatter trees and stones tile by tile. Build a group of 3 to 10 pieces, then choose where it goes. Leave at least 3 free tiles between groups.</p>
+<figure><img loading="lazy" src="examples/06-nature-in-groups.png" width="1584" height="556" alt="Trees scattered evenly, and trees in groups with open grass between them"></figure>
+
+<h3>Multi-part objects go in whole</h3>
+<p>Beds, benches, coffins, long tables and vats use one id for each tile. Place every part, or none. The <a href="ids.md">id table</a> lists the common ones.</p>
+<figure><img loading="lazy" src="examples/05-whole-objects.png" width="1184" height="648" alt="A bed, a bench, a coffin, a table and a vat, first cut and then whole"></figure>
+
+<h3>Leaning objects need a wall</h3>
+<p>Skeletons with raised arms, planks, spears, shields and weapon racks were drawn at an angle. Without a wall behind them, they float.</p>
+<figure><img loading="lazy" src="examples/08-leaning-objects.png" width="1488" height="412" alt="Leaning objects loose on the floor, and the same objects against the walls"></figure>
+
+<h2 id="water">6. Mountains and water</h2>
+<ul>
+<li>A mountain is one large body, 12 tiles wide or more, with a wide foot and a smaller top that is off center.</li>
+<li>Rock does not meet the floor in a dry line. Gravel, dirt and stones reach into the floor in tongues.</li>
+<li>Banks are uneven, with at most 2 straight pieces in a row. No oval lakes, no straight rivers.</li>
+<li>Falling water has the same color and texture as the water below, in short drops with foam.</li>
+<li>The black at the end of the map never shows: continue the floor 8 tiles to each side and 6 up and down.</li>
+</ul>
+
+<h2 id="check">7. Before you call it done</h2>
+<ul>
+<li>No run of 3 identical border pieces, and no edge without a border.</li>
+<li>No room is a plain rectangle, and every wall decoration is on the right wall.</li>
+<li>From far away, you can point at each group.</li>
+<li>Every multi-part object is whole, and nothing is hidden behind a wall or a treetop.</li>
+<li>With the game light on, you can see where you walk.</li>
+<li>The scenery alone tells you what place this is.</li>
+</ul>
+</main>
+<script>
+(function(){
+  var cores=['#8fce63','#e2b84f','#6fb7e8','#e58a6b','#b79be8','#5fc9b4','#e887b6','#c9cdd3'],box=document.getElementById('tiles'),say=document.getElementById('say');
+  var bs=[].slice.call(document.querySelectorAll('.demo button'));
+  function show(n){
+    var a='',b='';
+    for(var i=0;i<16;i++){var far=i>7?' far':'';a+='<div class="x'+far+'">x '+(100+i)+'</div>';b+='<div class="'+far+'" style="background:'+cores[(100+i)%n]+'">'+((100+i)%n+1)+'</div>'}
+    // no celular só aparecem 8 colunas: as duas linhas continuam alinhadas porque as mesmas colunas somem
+    box.innerHTML=a+b;
+    bs.forEach(function(q){q.setAttribute('aria-pressed',q.dataset.n==n)});
+    say.textContent=n==1?'Every tile uses drawing 1. A straight border is the same edge again and again.':'The border uses drawings 1 to '+n+', then starts again. The same edge comes back every '+n+' tiles.';
+  }
+  bs.forEach(function(q){q.addEventListener('click',function(){show(+q.dataset.n)})});show(4);
+})();
+</script>
+</body>
+</html>
