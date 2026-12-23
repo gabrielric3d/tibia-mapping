@@ -68,6 +68,7 @@ Rock does not meet the floor in a dry line:
 - 3 tiles wide or more where many people walk.
 - **The railing never stands on the planks.** It goes on the tile just outside, and each side has its own piece: west, east, north and south.
   The piece is drawn shifted inside its tile, so on the wrong tile it lands in the middle of the path. It runs along the whole bridge.
+  This is for railings with one piece per side. A railing with one piece per direction follows another rule: see `cities.md`.
 - **The planks run across the walking direction**, and they are a floor made for bridges. Drawbridge tiles (1284, 5768 to 5770) are not a deck.
 - The deck has its own wooden edge all around, on the tiles outside, under the railing. Without it the bridge looks like a rug on the water.
 - When the bridge is built from original tiles, copy a bridge of the original map piece by piece. The ids are in [ids.md](../ids.md).

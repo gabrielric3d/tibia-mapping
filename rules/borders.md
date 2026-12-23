@@ -25,6 +25,16 @@ them, and on soft floors it is more than 90%.
 
 ![Wrong and right outlines](../examples/02-uneven-outline.png)
 
+This is a target for a handmade look, and it is stricter than the original game. Straight pieces, counted on three other maps:
+
+| Map | On their own | In a run of 3 or more |
+|---|---:|---:|
+| custom cave map, floors 8 to 12 | 64% | 17% |
+| custom stone city, floor 7 | 49% | 31% |
+| original Tibia, a 500x600 area of floor 7 | 43% | 42% |
+
+So fix the long runs where players walk first. A few runs of 3 on a large map are not an error, and edges along something built can be straight.
+
 **What the outline is made of:**
 
 | Floor | Straights | Corners | Diagonals |
