@@ -67,7 +67,15 @@ or 3653 to 3656.
 
 One-tile tables: 1614, 1615, 1616, 1619.
 
-**Chairs, by the side of the table:** 1652 to the north, 1650 to the south, 1651 to the west, 1653 to the east.
+**Chairs and thrones, by the side of the table where they stand.** They always face the table.
+
+| Seat | Above the table (looks down) | Below (looks up) | On the left (looks right) | On the right (looks left) |
+|---|---|---|---|---|
+| wooden chair | 1652 | 1650 | 1651 | 1653 |
+| timber chair | 12789 | 12787 | 12788 | 12790 |
+| heavy wooden chair | 9436 | 9438 | 9435 | 9437 |
+| throne | 1647, 1654 | 1649, 1655 | 1646, 1656 | 1648, 1657 |
+| brass throne | 9445 | none | 9446 | none |
 
 ## 4. Gravel (carpet brush)
 

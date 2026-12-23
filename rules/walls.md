@@ -87,9 +87,13 @@ Whoever walks in understands at a glance what the room is for. Choose 4 to 6 kin
 | chapel | benches in rows facing the altar, candelabra in pairs |
 
 - Furniture goes against the wall and the middle stays clear. The exceptions are rows of tables, beds or benches.
-- A chair has one id for each side of the table.
+- **Every chair and throne faces the table.** The ones above it look down, the ones below look up, and the ones on the sides look in. Each side
+  has its own id (`../ids.md`, section 3).
+- One throne, in the middle of the head of the table, facing it. Never two thrones side by side. With no table, the throne faces the room.
 - A corridor between rooms gets a light about every 8 tiles.
 - After you furnish, check that all the free floor still connects to the doors.
+
+![Two thrones and chairs with their backs to the table, and then one throne with every chair facing the table](../examples/13-chairs-face-the-table.png)
 
 ## 9. Check
 

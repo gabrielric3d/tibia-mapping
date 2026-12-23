@@ -53,6 +53,7 @@ Answer in the person's own language.
 - A room is not a box: cut corners, alcoves, pillars. The wall changes direction every 1 to 4 tiles.
 - A wall decoration has one id for the horizontal wall and another for the vertical wall.
 - The roof covers the whole house, walls included.
+- Chairs and thrones always face the table, and there is only one throne.
 
 ![Wrong and right walls](examples/04-walls.png)
 
@@ -108,6 +109,7 @@ For a new map, read all the files in `rules/` before you start, except `patterns
 - [ ] From far away, you can point at each group.
 - [ ] The same piece never touches itself, and there are no 3 loose objects in a line.
 - [ ] Every multi-part object is whole.
+- [ ] Every chair and throne faces its table, and no two thrones stand side by side.
 - [ ] No object is hidden behind a wall, a rock or a treetop.
 - [ ] Every free floor tile still has a way out, and doors, stairs and bridges are clear.
 

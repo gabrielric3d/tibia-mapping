@@ -154,6 +154,10 @@ from the tile's position: <code>x mod patternX</code>, <code>y mod patternY</cod
 <p>Beds, benches, coffins, long tables and vats use one id for each tile. Place every part, or none. The <a href="ids.md">id table</a> lists the common ones.</p>
 <figure><img loading="lazy" src="examples/05-whole-objects.png" width="1184" height="648" alt="A bed, a bench, a coffin, a table and a vat, first cut and then whole"></figure>
 
+<h3>Chairs face the table</h3>
+<p>The seats above the table look down, the ones below look up, and the ones on the sides look in. Each side has its own id, in the <a href="ids.md">id table</a>. Use one throne, in the middle of the head of the table.</p>
+<figure><img loading="lazy" src="examples/13-chairs-face-the-table.png" width="1200" height="524" alt="Two thrones and chairs with their backs to the table, and then one throne with every chair facing the table"></figure>
+
 <h3>Leaning objects need a wall</h3>
 <p>Skeletons with raised arms, planks, spears, shields and weapon racks were drawn at an angle. Without a wall behind them, they float.</p>
 <figure><img loading="lazy" src="examples/08-leaning-objects.png" width="1488" height="412" alt="Leaning objects loose on the floor, and the same objects against the walls"></figure>
@@ -173,6 +177,7 @@ from the tile's position: <code>x mod patternX</code>, <code>y mod patternY</cod
 <li>No room is a plain rectangle, and every wall decoration is on the right wall.</li>
 <li>From far away, you can point at each group.</li>
 <li>Every multi-part object is whole, and nothing is hidden behind a wall or a treetop.</li>
+<li>Every chair faces its table.</li>
 <li>With the game light on, you can see where you walk.</li>
 <li>The scenery alone tells you what place this is.</li>
 </ul>
