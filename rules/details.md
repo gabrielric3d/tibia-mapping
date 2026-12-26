@@ -81,10 +81,14 @@ part in the right place, or none.
 
 The most common ids are in `../ids.md`.
 
-## 5. Objects that lean on a wall
+## 5. Objects that need a wall
 
 Skeletons with raised arms, planks, spears, shields, chains, trophies and weapon racks were drawn at an angle, expecting a wall behind them.
 **Loose on the floor, they seem to float.**
+
+**Do not trust the `hangable` property.** Only 1 in 20 of the objects that stand next to a wall in Tibia has it (102 of 2,169, measured on the
+whole world map). The skeleton, the shield, the chains, the mirror and the tapestry do not. The drawing and the original map tell you
+where a piece goes, not its properties.
 
 ![Leaning objects loose on the floor, and then against the wall](../examples/08-leaning-objects.png)
 
@@ -92,6 +96,25 @@ Skeletons with raised arms, planks, spears, shields, chains, trophies and weapon
   (plank, spear, rack).
 - Each side has its own id: see the table.
 - With no wall nearby, use a floor object instead: a bone, a skull, remains.
+
+**When a piece is not in the table**, find out before you place it:
+
+1. **Look at the drawing against its own tile.** A piece that needs a wall leaves the tile, and usually leaves the bottom right corner empty.
+
+   | The drawing | Where it goes |
+   |---|---|
+   | hangs, and leaves the tile to the **left** | on the tile of a horizontal wall |
+   | hangs, and leaves the tile **upward** | on the tile of a vertical wall |
+   | has a foot on the floor, and the top leans up | on the floor, with the wall above |
+   | has a foot on the floor, and the top leans left | on the floor, with the wall on the left |
+   | stays inside its tile | probably anywhere: step 3 decides |
+
+2. **Look for its twin.** The same object usually has a second id, mirrored along the diagonal, for the other wall. Use the one for your side.
+3. **Check the original map.** Search for the id in RME and look at about ten places. If there is a wall in 7 or more, the piece needs a wall,
+   on the same tile or on the same side as there. Do not skip this step: 3 in 10 pieces that look like wall pieces stand in the open in Tibia.
+4. **Still in doubt?** Treat it as a wall piece.
+
+![The drawing leaves its tile toward the wall it needs](../examples/18-which-wall.png)
 
 ## 6. Size and visibility
 
@@ -112,6 +135,6 @@ Skeletons with raised arms, planks, spears, shields, chains, trophies and weapon
 
 1. From far away, can you point at each group? If it looks like a texture, it is wrong.
 2. Up close, does each group read as one thing?
-3. Any object that is cut, away from its wall, or hidden?
+3. Any object that is cut, away from its wall (hangable or not), or hidden?
 4. Is any piece of floor trapped behind an object?
 5. Remove a third of the small bits in your mind. If the map gets better, remove them for real.

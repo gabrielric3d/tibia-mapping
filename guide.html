@@ -159,8 +159,10 @@ from the tile's position: <code>x mod patternX</code>, <code>y mod patternY</cod
 <figure><img loading="lazy" src="examples/13-chairs-face-the-table.png" width="1200" height="524" alt="Two thrones and chairs with their backs to the table, and then one throne with every chair facing the table"></figure>
 
 <h3>Leaning objects need a wall</h3>
-<p>Skeletons with raised arms, planks, spears, shields and weapon racks were drawn at an angle. Without a wall behind them, they float.</p>
+<p>Skeletons with raised arms, planks, spears, shields and weapon racks were drawn at an angle. Without a wall behind them, they float. Do not trust the <code>hangable</code> property: only 1 in 20 of the objects that stand next to a wall in Tibia has it.</p>
 <figure><img loading="lazy" src="examples/08-leaning-objects.png" width="1488" height="412" alt="Leaning objects loose on the floor, and the same objects against the walls"></figure>
+<p>Not sure about a piece? Look at the drawing against its own tile. If it hangs to the left of the tile, it goes on a horizontal wall. If it hangs above the tile, it goes on a vertical wall. If it has a foot on the floor and leans, it goes on the floor, with the wall on the side it leans to. Then check about ten places on the original map.</p>
+<figure><img loading="lazy" src="examples/18-which-wall.png" width="1792" height="460" alt="The same objects on a horizontal wall, on a vertical wall and on the floor, with the tile of each one outlined"></figure>
 
 <h2 id="water">6. Mountains and water</h2>
 <ul>

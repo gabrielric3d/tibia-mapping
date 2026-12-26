@@ -61,7 +61,9 @@ Answer in the person's own language.
 
 - **In groups, with empty space between them.** Never spread evenly.
 - The middle of the path stays clear. Detail lives near walls, rocks and objects.
-- Multi-part objects only go in whole. Leaning objects only go against a wall.
+- Multi-part objects only go in whole.
+- **Objects drawn for a wall only go against a wall**, even though most of them are not marked `hangable`. If the drawing leaves its tile to the
+  left or upward, look for the wall it expects.
 - One subject per corner, and few families.
 
 ![Scattered and grouped nature](examples/06-nature-in-groups.png)
@@ -109,6 +111,7 @@ For a new map, read all the files in `rules/` before you start, except `patterns
 - [ ] From far away, you can point at each group.
 - [ ] The same piece never touches itself, and there are no 3 loose objects in a line.
 - [ ] Every multi-part object is whole.
+- [ ] Nothing drawn for a wall stands loose on the floor, whether or not it is marked `hangable`.
 - [ ] Every chair and throne faces its table, and no two thrones stand side by side.
 - [ ] No object is hidden behind a wall, a rock or a treetop.
 - [ ] Every free floor tile still has a way out, and doors, stairs and bridges are clear.

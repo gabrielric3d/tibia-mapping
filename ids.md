@@ -7,29 +7,49 @@ it.** The list is not complete: these are the cases where people go wrong most o
 
 A horizontal wall runs from west to east. A vertical wall runs from north to south.
 
+**Only the torches and the lamps in this table are marked `hangable`.** The others need the wall just the same. For a piece that is not here, see
+"Objects that need a wall" in `rules/details.md`.
+
 | Object | Horizontal wall | Vertical wall |
 |---|---|---|
 | skeleton with raised arms | 6524 | 6525 |
+| spider victim | 7554 | 7555 |
+| niche | 7569, 7570 | 7573, 7574 |
+| skeleton in a niche | 7567, 7568 | 7571, 7572 |
 | shield | 7235, 7239, 7241 | 7234, 7238, 7240 |
+| small shield | 9515, 9517, 9519 | 9516, 9518, 9520 |
+| shield and sword | 9513 | 9514 |
 | skulls | 5018 | 5019 |
 | spikes | 7232 | 7233 |
 | chains | 5484 | 5483 |
+| iron ring | 22579 | 22580 |
 | feathers, leather and fur | 3861, 12822 | 3862, 12823 |
+| wolf hide | 12810 | 12811 |
 | nailed planks | 6475, 13163 | 6474, 13164 |
 | crossed weapons | 5596 | 5597 |
 | fangs | 6889 | 6890 |
 | mammoth skull | 6970 | 6971 |
 | antlers | 10940 | 10941 |
 | orc trophy | 1886, 9503 | 1887, 9504 |
+| demon, wolf, behemoth and deer trophy | 1882, 1884, 1888, 1890 | 1883, 1885, 1889, 1891 |
 | wall torch | 2059, 3944 | 2061, 3946 |
 | wall lamp | 2040 | 2038 |
+| wall candle | 9512 | 9511 |
+| mirror | 1816, 1843, 1846, 1849 | 1817, 1844, 1847, 1850 |
+| blackboard | 1810 | 1815 |
+| kitchen utensils | 12806 | 12807 |
 | tapestry | 1812 | 1813 |
-| vines | 6220 | 6221 |
+| plain tapestry: green, yellow, orange, red, blue | 1858, 1861, 1864, 1867, 1870 | 1859, 1862, 1865, 1868, 1871 |
+| dragon banner | 10963 | 10964 |
 | banner | 9495 | 9499 |
+| carving of a battle | 13710, 13711, 13712 | 13715, 13716, 13717 |
+| vines | 6220 | 6221 |
+| moss | 9415 | 9416 |
+| blood | 1900, 1901, 1902, 9731 | 7137, 7138, 7139, 9732 |
 
 ## 2. On the floor, against the wall
 
-The wall is on the tile above or on the left. Never only on the right or below.
+The wall is on the tile above or on the left. Never only on the right or below. None of these is marked `hangable`.
 
 | Object | Wall above | Wall on the left |
 |---|---|---|
@@ -39,7 +59,22 @@ The wall is on the tile above or on the left. Never only on the right or below.
 | sword | 5856 | 5857 |
 | scimitar | 5858 | 5859 |
 | weapon rack | 5852, 6109 | 5853, 6110 |
-| armor rack | 6111, 5860, 5862 | 6112, 5861, 5863 |
+| armor rack: with armor, empty | 6111, 5860 | 6112, 5861 |
+| skeleton hanging by one arm | 9522 | 9521 |
+| iron maiden | 5474, 5475 | - |
+| hanging root | 3506 | 3507 |
+| heap of sand | 8324 | 8325 |
+| pile of earth | 5747 | 5750 |
+| oven: lit, unlit | 1786, 1787 | 1792, 1793 |
+| drawers | 1716 | 1717 |
+| locker | 1732, 2591 | 1734, 2590 |
+| cabinet | 19633 | 19634 |
+| shelf | 13797 | 13798 |
+| bamboo shelf | 3826, 3828, 3830 | 3827, 3829, 3831 |
+
+- The armor 5862 is not a rack. It goes on the same tile as the empty rack 5860, and 5863 goes on 5861.
+- Spears, swords and scimitars can lean on the wall, but Tibia mostly puts them on the weapon rack, on the same tile.
+- Cobwebs 1906 and 1908 and the large rubble 5709 and 5868 go in an inside corner, with a wall above and another on the left.
 
 With no wall nearby, use a floor object: bone 2230, skull 2229, remains 2248.
 
